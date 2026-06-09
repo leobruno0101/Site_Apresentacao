@@ -10,6 +10,340 @@
     <title>TechPortal | Cadastro Avançado</title>
     <link rel="stylesheet" href="css/style.css" />
     <style>
+      :root {
+  --clr-primary: #1b4d3e;
+  --clr-primary-light: #2c7a60;
+  --clr-secondary: #c29b38;
+  --clr-dark: #1a1a1a;
+  --clr-light: #f4f7f6;
+  --clr-white: #ffffff;
+  --clr-error: #d9383a;
+  --clr-success: #2e7d32;
+  --font-main: 'Arial', sans-serif;
+  --font-code: 'Courier New', monospace;
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 8px rgba(0,0,0,0.15);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --transition: all 0.3s ease;
+}
+
+/* Reset das paginas */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--clr-light);
+  color: var(--clr-dark);
+  line-height: 1.6;
+}
+
+/* Header & Nav Sticky com Backdrop-filter */
+header {
+  position: sticky;
+  top: 0;
+  background: rgba(27, 77, 62, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 1rem 2rem;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  color: var(--clr-white);
+  font-size: 1.5rem;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: var(--clr-white);
+  text-decoration: none;
+  font-weight: bold;
+  position: relative;
+  padding-bottom: 5px;
+}
+
+/* Underline Animado nos Links */
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--clr-secondary);
+  transition: var(--transition);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* Classes de Botões (.btn) */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+  transition: var(--transition);
+  border: 2px solid transparent;
+}
+
+.btn-primary {
+  background-color: var(--clr-primary);
+  color: var(--clr-white);
+}
+
+.btn-primary:hover {
+  background-color: var(--clr-primary-light);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--clr-white);
+  color: var(--clr-white);
+}
+
+.btn-outline:hover {
+  background-color: var(--clr-white);
+  color: var(--clr-primary);
+}
+
+/* Layout Principal e Seções (Flexbox/Grid) */
+main {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--clr-primary), var(--clr-primary-light));
+  color: var(--clr-white);
+  padding: 4rem 2rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.hero h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+.hero p { margin-bottom: 1.5rem; }
+progress { width: 100%; max-width: 400px; height: 20px; margin-top: 1.5rem; }
+
+/* Grid de Cards */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* Classe .card com Hover de Elevação */
+.card {
+  background: var(--clr-white);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Detalhes/Acordeão Nativo */
+details {
+  background: var(--clr-white);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Estilos de Formulários (:focus, :invalid, :valid) */
+input, textarea, select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--clr-primary-light);
+  box-shadow: 0 0 5px rgba(44, 122, 96, 0.5);
+}
+
+footer{
+    background: var(--clr-primary);
+    color: var(--clr-white);
+    text-align: center;
+    padding: 1rem;
+}
+
+/* Cores distintas para validação visual */
+.form-control.valid input { border-color: var(--clr-success); }
+.form-control.invalid input { border-color: var(--clr-error); }
+.error-msg { color: var(--clr-error); font-size: 0.85rem; }
+
+/* Media Query (Breakpoint Mobile) */
+@media (max-width: 768px) {
+  header { flex-direction: column; gap: 1rem; }
+  nav ul { flex-direction: column; align-items: center; gap: 0.5rem; }
+  .hero h2 { font-size: 1.8rem; }
+}
+
+
+/* Galeria de Imagens com CSS Grid */
+
+.section-gallery {
+        background: var(--clr-white);
+        padding: 2rem;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 2rem;
+      }
+      .section-gallery h2 {
+        color: var(--clr-primary);
+        margin-bottom: 1rem;
+        border-bottom: 2px solid var(--clr-light);
+        padding-bottom: 0.5rem;
+      }
+      figure {
+        margin: 1rem 0;
+        padding: 1rem;
+        background: var(--clr-light);
+        border-radius: var(--radius-sm);
+      }
+      figcaption {
+        font-size: 0.9rem;
+        color: #555;
+        margin-top: 0.5rem;
+        font-style: italic;
+      }
+      video,
+      audio {
+        width: 100%;
+        max-width: 600px;
+        display: block;
+        margin: 0 auto;
+      }
+      .picture-box img {
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+        border-radius: var(--radius-sm);
+      }
+
+      /* Layout Grid para os controles do Canvas e APIs */
+      .canvas-container,
+      .api-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+      }
+      .canvas-buttons {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 1rem;
+      }
+      canvas {
+        border: 2px dashed #ccc;
+        background-color: #ffffff;
+        max-width: 100%;
+      }
+
+      /* Estilos do Drag and Drop */
+      .drag-zone {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        margin: 1rem 0;
+        width: 100%;
+      }
+      #drag-item {
+        width: 100px;
+        height: 100px;
+        background-color: var(--clr-secondary);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        border-radius: var(--radius-sm);
+        cursor: grab;
+      }
+      #drag-item:active {
+        cursor: grabbing;
+      }
+      #drop-target {
+        width: 150px;
+        height: 150px;
+        border: 3px dashed var(--clr-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-md);
+        transition: var(--transition);
+        text-align: center;
+        padding: 0.5rem;
+      }
+      #drop-target.dragover {
+        background-color: rgba(27, 77, 62, 0.2);
+        border-color: var(--clr-primary-light);
+        transform: scale(1.05);
+      }
+
+      /* Clipboard Box */
+      .clipboard-box {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background: var(--clr-light);
+        padding: 1rem;
+        border-radius: var(--radius-sm);
+        width: 100%;
+        max-width: 500px;
+        justify-content: space-between;
+      }
+      code {
+        font-family: var(--font-code);
+        background: #e0e0e0;
+        padding: 0.2rem 0.5rem;
+        border-radius: var(--radius-sm);
+      }
+      #clip-toast {
+        color: var(--clr-success);
+        font-weight: bold;
+        font-size: 0.85rem;
+        display: none;
+      }
+
       form {
         background: var(--clr-white);
         padding: 2rem;
