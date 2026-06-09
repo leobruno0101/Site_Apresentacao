@@ -1,0 +1,345 @@
+/* =========================================
+   VARIÁVEIS CSS (Natureza & Bio-Design)
+   ========================================= */
+:root {
+  /* Paleta Natural */
+  --clr-primary: #2D5A27;    /* Verde Floresta */
+  --clr-secondary: #8BC34A;  /* Verde Folha */
+  --clr-accent: #6D4C41;     /* Terra / Madeira */
+  --clr-dark: #1B2E1A;       /* Verde Profundo Negro */
+  --clr-light: #F1F8E9;      /* Creme Esverdeado */
+  --clr-white: #FFFFFF;
+  --clr-success: #388E3C;
+  --clr-error: #D32F2F;
+  --clr-warning: #FFA000;
+  
+  /* Tipografia */
+  --ff-base: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ff-mono: 'Fira Code', monospace;
+  
+  /* Escala de Tamanhos */
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2.2rem;
+  --fs-3xl: 3.5rem;
+  
+  /* Estrutura */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 30px;
+  --shadow-sm: 0 4px 12px rgba(45, 90, 39, 0.1);
+  --shadow-md: 0 8px 24px rgba(45, 90, 39, 0.15);
+  --max-width: 1200px;
+  --transition: 0.3s ease-in-out;
+}
+
+/* =========================================
+   RESET & BASE
+   ========================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--ff-base);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--clr-dark);
+  background-color: var(--clr-light);
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  color: var(--clr-primary);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+img, video, canvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =========================================
+   NAVEGAÇÃO (NAV)
+   ========================================= */
+header {
+  background: var(--clr-white);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 3px solid var(--clr-secondary);
+}
+
+.nav-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  color: var(--clr-primary);
+  letter-spacing: -1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-weight: 600;
+  color: var(--clr-dark);
+  position: relative;
+}
+
+.nav-links a:hover, 
+.nav-links a[aria-current="page"] {
+  color: var(--clr-primary);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--clr-secondary);
+  transition: var(--transition);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.btn-menu {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: var(--clr-primary);
+  cursor: pointer;
+}
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
+.hero {
+  background: linear-gradient(rgba(27, 46, 26, 0.7), rgba(27, 46, 26, 0.7)), 
+              url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  color: var(--clr-white);
+  padding: 8rem 2rem;
+  text-align: center;
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+}
+
+.hero h1 {
+  font-size: var(--fs-3xl);
+  color: var(--clr-white);
+  margin-bottom: 1.5rem;
+}
+
+.hero p {
+  font-size: var(--fs-lg);
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  opacity: 0.9;
+}
+
+/* =========================================
+   BOTÕES
+   ========================================= */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius-lg);
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: var(--transition);
+  text-align: center;
+}
+
+.btn-primary {
+  background: var(--clr-primary);
+  color: var(--clr-white);
+}
+
+.btn-primary:hover {
+  background: var(--clr-dark);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--clr-primary);
+  color: var(--clr-primary);
+}
+
+.btn-outline:hover {
+  background: var(--clr-primary);
+  color: var(--clr-white);
+}
+
+/* =========================================
+   CARDS & GRIDS
+   ========================================= */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: var(--max-width);
+  margin: -4rem auto 4rem;
+  padding: 0 2rem;
+}
+
+.card {
+  background: var(--clr-white);
+  padding: 2.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  border-bottom: 4px solid transparent;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-md);
+  border-bottom-color: var(--clr-secondary);
+}
+
+.card-icon {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+/* =========================================
+   FORMULÁRIOS
+   ========================================= */
+form {
+  background: var(--clr-white);
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-weight: 700;
+  color: var(--clr-accent);
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+  padding: 0.8rem 1rem;
+  border: 2px solid #E0E0E0;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  transition: var(--transition);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--clr-secondary);
+  box-shadow: 0 0 0 4px rgba(139, 195, 74, 0.2);
+}
+
+/* =========================================
+   ELEMENTOS HTML5 (Meter, Progress, Details)
+   ========================================= */
+progress {
+  appearance: none;
+  width: 100%;
+}
+
+progress::-webkit-progress-bar {
+  background-color: rgba(255,255,255,0.2);
+  border-radius: 10px;
+}
+
+progress::-webkit-progress-value {
+  background-color: var(--clr-secondary);
+  border-radius: 10px;
+}
+
+meter {
+  width: 100%;
+  height: 12px;
+}
+
+details {
+  background: var(--clr-white);
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1rem;
+  border-left: 5px solid var(--clr-primary);
+}
+
+/* =========================================
+   RESPONSIVIDADE
+   ========================================= */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; /* Seria ativado via JS */
+  }
+  
+  .btn-menu {
+    display: block;
+  }
+  
+  .hero h1 {
+    font-size: var(--fs-2xl);
+  }
+  
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Estilo para Mensagens de Erro/Sucesso */
+.error-msg {
+  color: var(--clr-error);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.success-msg {
+  display: none;
+  background: var(--clr-success);
+  color: white;
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}

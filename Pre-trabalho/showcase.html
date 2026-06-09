@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoPreserve Showcase — Painel de monitoramento e tecnologia ambiental">
+  <meta name="author" content="Seu Nome">
+  <meta property="og:title" content="EcoPreserve - Painel de Controle">
+  <link rel="stylesheet" href="css/style.css">
+  <title>EcoPreserve — Painel de Monitoramento</title>
+  <style>
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem; padding: 2rem; max-width: 1400px; margin: 0 auto;
+    }
+    .demo-block {
+      background: white; border-radius: 16px;
+      padding: 1.5rem; box-shadow: var(--shadow-sm);
+      border-top: 4px solid var(--clr-primary);
+    }
+    .demo-block h3 { color: var(--clr-primary); margin-bottom: 1rem; }
+    .tag-badge {
+      display: inline-block; background: var(--clr-primary);
+      color: white; border-radius: 20px; padding: 2px 10px;
+      font-size: .75rem; font-family: var(--ff-mono); margin: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav-container" aria-label="Navegação principal">
+      <a href="index.html" class="nav-logo">&lt;EcoPreserve/&gt;</a>
+      <button id="menu-btn" class="btn-menu" aria-expanded="false"
+              aria-controls="nav-links" aria-label="Abrir menu">☰</button>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="formulario.html">Formulario</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+        <li><a href="showcase.html" aria-current="page">Painel</a></li>
+        <li><a href="../">Voltar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>🚀 Painel de Monitoramento</h1>
+        <p>Integrando tecnologia de ponta para a preservação de ecossistemas</p>
+        <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+          <span class="tag-badge">Semântica Digital</span>
+          <span class="tag-badge">Dados Geoespaciais</span>
+          <span class="tag-badge">Sensores de Fauna</span>
+          <span class="tag-badge">Mapeamento de Solo</span>
+          <span class="tag-badge">Monitoramento Climático</span>
+          <span class="tag-badge">Cloud Bio-Data</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="showcase-grid">
+
+      <div class="demo-block">
+        <h3>📝 Terminologia e Ética</h3>
+        <p>
+          <mark>Biodiversidade</mark> em foco com &lt;mark&gt;,
+          <abbr title="Unidade de Conservação">UC</abbr>,
+          <cite>Relatório IPBES</cite>,
+          <kbd>Alt+P</kbd> (atalho para preservar),
+          <code>eco_system.init()</code>,
+          <del>desmatamento</del> e <ins>reflorestamento</ins>,
+          CO<sub>2</sub> e H<sub>2</sub>O.
+        </p>
+        <p style="margin-top:.8rem;">
+          <time datetime="2026-05-12">12 de maio de 2026</time> —
+          última auditoria ambiental.
+        </p>
+        <blockquote cite="https://www.worldwildlife.org"
+                    style="border-left:4px solid var(--clr-primary);
+                           padding-left:1rem; margin:1rem 0; color:#555; font-style:italic;">
+          A natureza não é um lugar para visitar. É a nossa casa.
+        </blockquote>
+      </div>
+
+      <div class="demo-block">
+        <h3>📋 Categorias de Manejo</h3>
+        <ul style="padding-left:1.2rem; margin-bottom:.8rem; list-style:disc;">
+          <li>Proteção Integral (ul)</li>
+          <li>Uso Sustentável</li>
+          <li>Reserva Particular</li>
+        </ul>
+        <ol style="padding-left:1.2rem; margin-bottom:.8rem;">
+          <li>Mapeamento da Área (ol)</li>
+          <li>Coleta de Amostras</li>
+          <li>Relatório de Impacto</li>
+        </ol>
+        <dl>
+          <dt style="font-weight:700;">Fauna Nativa</dt>
+          <dd style="padding-left:1rem; color:#666;">Espécies que ocorrem naturalmente na região.</dd>
+          <dt style="font-weight:700;">Flora Endêmica</dt>
+          <dd style="padding-left:1rem; color:#666;">Plantas exclusivas de um bioma específico.</dd>
+        </dl>
+      </div>
+
+      <div class="demo-block">
+        <h3>📊 Status de Conservação</h3>
+        <table style="width:100%; border-collapse:collapse; font-size:.9rem;">
+          <caption style="font-weight:700; margin-bottom:.5rem;">Monitoramento Mensal</caption>
+          <thead>
+            <tr style="background:var(--clr-primary); color:white;">
+              <th scope="col" style="padding:.5rem; text-align:left;">Espécie</th>
+              <th scope="col" style="padding:.5rem; text-align:left;">Local</th>
+              <th scope="col" style="padding:.5rem;">Estável?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:#f0f7f0;">
+              <td style="padding:.5rem;"><code>Arara-azul</code></td>
+              <td style="padding:.5rem;">Pantanal</td>
+              <td style="padding:.5rem; text-align:center;">✅</td>
+            </tr>
+            <tr>
+              <td style="padding:.5rem;"><code>Lobo-guará</code></td>
+              <td style="padding:.5rem;">Cerrado</td>
+              <td style="padding:.5rem; text-align:center;">✅</td>
+            </tr>
+            <tr style="background:#f0f7f0;">
+              <td style="padding:.5rem;"><code>Mico-leão</code></td>
+              <td style="padding:.5rem;">Mata Atlântica</td>
+              <td style="padding:.5rem; text-align:center;">⚠️</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr style="background:#e9ecef; font-style:italic;">
+              <td colspan="3" style="padding:.5rem; font-size:.8rem;">
+                Fonte: Inventário EcoPreserve 2026
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="demo-block">
+        <h3>📝 Registro Rápido</h3>
+        <form id="showcaseForm" novalidate>
+          <div class="form-group">
+            <label for="sc-nome">Explorador</label>
+            <input type="text" id="sc-nome" required placeholder="Seu nome" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="sc-email">E-mail Institucional</label>
+            <input type="email" id="sc-email" required placeholder="agente@ecopreserve.org" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="sc-rating">Nível de Risco na Área:
+              <output for="sc-rating" id="sc-output">5</output>/10
+            </label>
+            <input type="range" id="sc-rating" min="1" max="10" value="5"
+                   oninput="document.getElementById('sc-output').value=this.value"
+                   style="width:100%;">
+          </div>
+          <div class="form-group">
+            <label for="sc-msg">Descrição da Ocorrência</label>
+            <textarea id="sc-msg" rows="3" required minlength="10"
+                      placeholder="Relate o avistamento ou alteração..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            Enviar Relatório 🌿
+          </button>
+          <p id="sc-status" style="margin-top:.6rem; text-align:center;"></p>
+        </form>
+      </div>
+
+      <div class="demo-block">
+        <h3>🎨 Croqui de Área (Canvas)</h3>
+        <canvas id="scCanvas" width="400" height="200"
+                style="width:100%; border-radius:8px; background:#1a3b17; cursor:crosshair;"
+                aria-label="Canvas para mapeamento de solo"></canvas>
+        <div style="display:flex; gap:.5rem; margin-top:.8rem; flex-wrap:wrap; align-items:center;">
+          <input type="color" id="scCor" value="#4CAF50" style="height:36px; cursor:pointer;">
+          <input type="range" id="scTamanho" min="2" max="30" value="8" style="flex:1;">
+          <span style="font-size:.8rem; color:#666;" id="scTamanhoLabel">8px</span>
+          <button class="btn btn-outline" style="font-size:.8rem;"
+                  onclick="scCtx.clearRect(0,0,scCanvas.width,scCanvas.height)">Limpar Croqui</button>
+        </div>
+      </div>
+
+      <div class="demo-block">
+        <h3>✏️ Ciclo Vital (SVG)</h3>
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"
+             style="width:100%; max-width:200px; display:block; margin:0 auto;"
+             role="img" aria-label="Animação de crescimento vegetal">
+          <title>Vida em Movimento</title>
+          <circle cx="100" cy="100" r="60" fill="none"
+                  stroke="#2D5A27" stroke-width="4">
+            <animate attributeName="r" from="40" to="80" dur="3s"
+                     repeatCount="indefinite" calcMode="ease-in-out"/>
+            <animate attributeName="opacity" from="0.8" to="0" dur="3s"
+                     repeatCount="indefinite"/>
+          </circle>
+          <circle cx="100" cy="100" r="40" fill="#4CAF50">
+            <animate attributeName="r" values="35;45;35" dur="2s"
+                     repeatCount="indefinite"/>
+          </circle>
+          <text x="100" y="105" text-anchor="middle" font-size="14"
+                font-weight="bold" fill="white">ECO</text>
+        </svg>
+      </div>
+
+      <div class="demo-block">
+        <h3>💾 Armazenamento de Amostras</h3>
+        <div style="display:flex; flex-direction:column; gap:.6rem;">
+          <input type="text" id="sc-storage-key" placeholder="ID da Amostra (Chave)"
+                 style="padding:.6rem; border:2px solid #ddd; border-radius:6px;">
+          <input type="text" id="sc-storage-value" placeholder="Dados/Observação (Valor)"
+                 style="padding:.6rem; border:2px solid #ddd; border-radius:6px;">
+          <div style="display:flex; gap:.5rem;">
+            <button class="btn btn-primary" style="flex:1; font-size:.82rem;"
+                    onclick="scSalvar()">Banco Permanente</button>
+            <button class="btn btn-outline" style="flex:1; font-size:.82rem;"
+                    onclick="scSession()">Banco Temporário</button>
+          </div>
+          <button class="btn btn-outline" style="font-size:.82rem;"
+                  onclick="scListar()">📋 Listar Catálogo</button>
+          <pre id="sc-storage-out"
+               style="background:#1E1E2E; color:#A7C080; border-radius:8px;
+                      padding:.8rem; font-size:.78rem; min-height:50px;
+                      overflow-x:auto; white-space:pre-wrap;">(vazio)</pre>
+        </div>
+      </div>
+
+      <div class="demo-block">
+        <h3>📍 Geolocalização de Unidade</h3>
+        <p style="color:#666; font-size:.9rem; margin-bottom:1rem;">
+          Capture as coordenadas da estação de monitoramento atual.
+        </p>
+        <button class="btn btn-primary" style="width:100%;"
+                onclick="obterLocalizacao()">
+          Obter Localização Satélite
+        </button>
+        <div id="geo-resultado" style="margin-top:1rem; padding:.8rem;
+                                       background:#f8f9fa; border-radius:8px;
+                                       font-size:.9rem; color:#444;">
+          Aguardando sinal...
+        </div>
+      </div>
+
+      <div class="demo-block">
+        <h3>🖱 Distribuição de Espécies</h3>
+        <div id="drag-source" draggable="true"
+             style="background:linear-gradient(135deg,#2D5A27,#8BC34A);
+                    color:white; padding:1rem; border-radius:8px;
+                    cursor:grab; text-align:center; margin-bottom:.8rem;
+                    user-select:none; font-weight:600;">
+          🌳 Semente Nativa
+        </div>
+        <div id="drop-target"
+             style="border:3px dashed #2D5A27; border-radius:8px;
+                    padding:1.5rem; text-align:center; color:#999;
+                    min-height:80px; display:flex; align-items:center;
+                    justify-content:center;">
+          Soltar no Canteiro ↓
+        </div>
+      </div>
+
+      <div class="demo-block">
+        <h3>📋 IDs de Proteção &amp; Info</h3>
+        <code id="clipboardText" style="display:block; background:#f0f7f0;
+                                        padding:.8rem; border-radius:8px;
+                                        margin-bottom:.8rem; font-size:.85rem;
+                                        word-break:break-all;">
+          PROT-BIO-2026-X
+        </code>
+        <button class="btn btn-primary" style="width:100%; margin-bottom:.8rem;"
+                onclick="copiarTexto()">
+          📋 Copiar ID de Área
+        </button>
+
+        <button class="btn btn-outline" style="width:100%;"
+                onclick="document.getElementById('meuDialog').showModal()">
+          💬 Guia de Campo
+        </button>
+
+        <dialog id="meuDialog"
+                style="border:none; border-radius:16px; padding:2rem;
+                       box-shadow:0 8px 40px rgba(0,0,0,.2); max-width:400px; width:90%;">
+          <h3 style="color:var(--clr-primary); margin-bottom:1rem;">
+            Protocolo EcoPreserve
+          </h3>
+          <p>Lembre-se: em áreas de proteção integral, a coleta de materiais é proibida sem autorização prévia.</p>
+          <div style="display:flex; gap:.8rem; justify-content:flex-end; margin-top:1.5rem;">
+            <button class="btn btn-primary"
+                    onclick="document.getElementById('meuDialog').close()">Entendido</button>
+          </div>
+        </dialog>
+      </div>
+
+    </div>
+  </main>
+
+  <footer style="background:var(--clr-dark); color:rgba(255,255,255,.7);
+                 text-align:center; padding:2rem; margin-top:2rem;">
+    <p>&copy; <time datetime="2026">2026</time> EcoPreserve — Tecnologia em prol da Vida</p>
+  </footer>
+
+  <script src="js/scripts.js"></script>
+  <script>
+    // Scripts específicos do showcase (mantendo lógica mas mudando mensagens)
+    document.getElementById('showcaseForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const st = document.getElementById('sc-status');
+      if (e.target.checkValidity()) {
+        st.textContent = '✅ Relatório ambiental enviado com sucesso!';
+        st.style.color = 'var(--clr-success)';
+        e.target.reset();
+        document.getElementById('sc-output').value = 5;
+      }
+    });
+
+    const scCanvas = document.getElementById('scCanvas');
+    const scCtx = scCanvas.getContext('2d');
+    let drawing = false;
+
+    scCanvas.addEventListener('mousedown', e => {
+      drawing = true;
+      scCtx.beginPath();
+      scCtx.moveTo(e.offsetX, e.offsetY);
+    });
+    scCanvas.addEventListener('mousemove', e => {
+      if (!drawing) return;
+      scCtx.lineTo(e.offsetX, e.offsetY);
+      scCtx.strokeStyle = document.getElementById('scCor').value;
+      scCtx.lineWidth = document.getElementById('scTamanho').value;
+      scCtx.lineCap = 'round';
+      scCtx.stroke();
+    });
+    scCanvas.addEventListener('mouseup', () => drawing = false);
+
+    document.getElementById('scTamanho').addEventListener('input', function() {
+      document.getElementById('scTamanhoLabel').textContent = this.value + 'px';
+    });
+
+    function scSalvar() {
+      const k = document.getElementById('sc-storage-key').value.trim();
+      const v = document.getElementById('sc-storage-value').value.trim();
+      if (k && v) { localStorage.setItem(k, v); scListar(); }
+    }
+    function scSession() {
+      const k = document.getElementById('sc-storage-key').value.trim();
+      const v = document.getElementById('sc-storage-value').value.trim();
+      if (k && v) { sessionStorage.setItem(k, v); scListar(); }
+    }
+    function scListar() {
+      const out = document.getElementById('sc-storage-out');
+      let s = '📦 Banco Local\n';
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        s += `  ${k}: ${localStorage.getItem(k)}\n`;
+      }
+      out.textContent = s || '(vazio)';
+    }
+  </script>
+</body>
+</html>

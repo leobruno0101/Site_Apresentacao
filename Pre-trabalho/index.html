@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoPreserve — Explorando a biodiversidade e conservação ambiental">
+  <meta name="keywords" content="natureza, conservação, biodiversidade, ecossistemas, sustentabilidade">
+  <meta name="author" content="Seu Nome">
+  <meta property="og:title" content="EcoPreserve - Natureza Viva">
+  <meta property="og:description" content="Um portal dedicado à beleza e proteção do nosso planeta.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <title>EcoPreserve — Conexão com a Natureza</title>
+</head>
+<body>
+
+  <header>
+    <nav class="nav-container" aria-label="Navegação principal">
+      <a href="index.html" class="nav-logo">&lt;EcoPreserve/&gt;</a>
+      <button id="menu-btn" class="btn-menu" aria-expanded="false"
+              aria-controls="nav-links" aria-label="Abrir menu">☰</button>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html" aria-current="page">Início</a></li>
+        <li><a href="formulario.html">Formulario</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+        <li><a href="showcase.html">Painel</a></li>
+        <li><a href="../">Voltar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <h1 id="hero-title">
+          Sinta a <span style="color:var(--clr-secondary)">Essência</span><br>
+          do Mundo Natural
+        </h1>
+        <p>Descubra a importância da preservação ambiental:<br>
+           biodiversidade, ecossistemas e o futuro do nosso planeta.</p>
+
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+          <a href="explorar.html" class="btn btn-primary">🌱 Explorar Fauna</a>
+          <a href="galeria.html" class="btn btn-outline"
+             style="color:white; border-color:white;">📸 Galeria de Paisagens</a>
+        </div>
+
+        <div style="margin-top:2rem; color:rgba(255,255,255,.7);">
+          <p style="margin-bottom:.4rem; font-size:.9rem;">
+            Meta de reflorestamento anual: <strong>75%</strong>
+          </p>
+          <progress value="75" max="100"
+            style="width:100%; height:10px; border-radius:5px;"></progress>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:4rem 0; background:var(--clr-white);"
+             aria-labelledby="features-title">
+      <div style="text-align:center; padding:0 2rem; margin-bottom:2rem;">
+        <h2 id="features-title" style="font-size:var(--fs-2xl); color:var(--clr-dark);">
+          Nossos Pilares de Atuação
+        </h2>
+      </div>
+      <div class="cards-grid">
+
+        <article class="card">
+          <div class="card-icon">🐾</div>
+          <h3>Vida Selvagem</h3>
+          <p>Monitoramento de espécies ameaçadas e proteção de habitats naturais críticos.</p>
+          <a href="explorar.html" class="btn btn-primary"
+             style="margin-top:1rem; font-size:.85rem;">Saiba mais →</a>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🌲</div>
+          <h3>Florestas</h3>
+          <p>Projetos de reflorestamento nativo e combate à extração ilegal de madeira.</p>
+          <a href="galeria.html" class="btn btn-primary"
+             style="margin-top:1rem; font-size:.85rem;">Ver projetos →</a>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🌊</div>
+          <h3>Oceanos</h3>
+          <p>Preservação de corais e limpeza de microplásticos em zonas costeiras.</p>
+          <a href="galeria.html#oceanos" class="btn btn-primary"
+             style="margin-top:1rem; font-size:.85rem;">Mergulhe →</a>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">♻️</div>
+          <h3>Educação</h3>
+          <p>Conscientização sobre sustentabilidade e práticas de consumo consciente.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🌍</div>
+          <h3>Clima</h3>
+          <p>Ações diretas para a redução da pegada de carbono e regeneração do solo.</p>
+          <a href="galeria.html#clima" class="btn btn-primary"
+             style="margin-top:1rem; font-size:.85rem;">Dados →</a>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🐝</div>
+          <h3>Biodiversidade</h3>
+          <p>A importância dos polinizadores e a manutenção do equilíbrio biológico.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section style="max-width:var(--max-width); margin:3rem auto; padding:0 2rem;
+                    display:grid; grid-template-columns:1fr 300px; gap:2rem;">
+      <div>
+        <h2>A Importância da Semântica Ambiental</h2>
+        <p style="margin-top:.5rem; color:#555;">
+          Preservar a natureza exige organização e clareza de dados. Da mesma forma que usamos tags semânticas para organizar a web, precisamos de sistemas para classificar nossa fauna e flora.
+        </p>
+
+        <details style="margin-top:1rem; border:1px solid #ddd;
+                        border-radius:8px; padding:1rem;">
+          <summary style="cursor:pointer; font-weight:600; color:var(--clr-primary);">
+            🌳 Principais Biomas Brasileiros
+          </summary>
+          <ul style="margin-top:.8rem; padding-left:1.2rem; list-style:disc;">
+            <li>Amazônia — A maior floresta tropical do mundo</li>
+            <li>Cerrado — A savana com maior biodiversidade</li>
+            <li>Mata Atlântica — Biodiversidade sob pressão</li>
+            <li>Caatinga — O semiárido brasileiro único</li>
+            <li>Pantanal — A maior planície inundável</li>
+            <li>Pampa — Os campos do sul</li>
+          </ul>
+        </details>
+
+        <details style="margin-top:.5rem; border:1px solid #ddd;
+                        border-radius:8px; padding:1rem;">
+          <summary style="cursor:pointer; font-weight:600; color:var(--clr-primary);">
+            🔬 Pesquisa e Ciência
+          </summary>
+          <ul style="margin-top:.8rem; padding-left:1.2rem; list-style:disc;">
+            <li><mark>Taxonomia</mark> — Classificação dos seres vivos</li>
+            <li><mark>Ecologia</mark> — Relação entre seres e ambiente</li>
+            <li><abbr title="Unidades de Conservação">UCs</abbr> — Áreas protegidas</li>
+            <li>Código de Conduta Ética em Campo</li>
+          </ul>
+        </details>
+      </div>
+
+      <aside style="background:var(--clr-white); border-radius:16px; padding:1.5rem;
+                    box-shadow:var(--shadow-sm); height:fit-content;">
+        <h3 style="color:var(--clr-primary); margin-bottom:1rem;">Índice de Saúde</h3>
+
+        <div style="margin-bottom:.8rem;">
+          <label style="font-size:.85rem; font-weight:600;">Qualidade do Ar</label>
+          <meter value="0.85" min="0" max="1" low="0.4" high="0.7" optimum="1"
+                 style="width:100%; height:12px; display:block; margin-top:.3rem;"></meter>
+        </div>
+        <div style="margin-bottom:.8rem;">
+          <label style="font-size:.85rem; font-weight:600;">Recursos Hídricos</label>
+          <meter value="0.60" min="0" max="1" low="0.3" high="0.7" optimum="1"
+                 style="width:100%; height:12px; display:block; margin-top:.3rem;"></meter>
+        </div>
+        <div>
+          <label style="font-size:.85rem; font-weight:600;">Solo Fértil</label>
+          <meter value="0.45" min="0" max="1" low="0.5" high="0.8" optimum="1"
+                 style="width:100%; height:12px; display:block; margin-top:.3rem;"></meter>
+        </div>
+        <p style="margin-top:1rem; font-size:.8rem; color:#888;">
+          <time datetime="2026-05">Dados atualizados: Maio 2026</time>
+        </p>
+      </aside>
+    </section>
+
+  </main>
+
+  <footer style="background:var(--clr-dark); color:rgba(255,255,255,.7);
+                 text-align:center; padding:2rem; margin-top:2rem;">
+    <p>&copy; <time datetime="2026">2026</time> EcoPreserve — Conscientização pela Natureza</p>
+    <p style="font-size:.85rem; margin-top:.5rem;">
+      Desenvolvido com foco em acessibilidade e sustentabilidade digital.
+    </p>
+  </footer>
+
+  <script src="js/scripts.js"></script>
+</body>
+</html>

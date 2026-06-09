@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <title>EcoPreserve — Galeria e Monitoramento</title>
+</head>
+<body>
+
+  <header>
+    <nav class="nav-container" aria-label="Navegação principal">
+      <a href="index.html" class="nav-logo">&lt;EcoPreserve/&gt;</a>
+      <button id="menu-btn" class="btn-menu" aria-expanded="false"
+              aria-controls="nav-links" aria-label="Abrir menu">☰</button>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="formulario.html">Formulario</a></li>
+        <li><a href="galeria.html" aria-current="page">Galeria</a></li>
+        <li><a href="showcase.html">Painel</a></li>
+        <li><a href="../">Voltar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main style="max-width:var(--max-width); margin:0 auto; padding:2rem;">
+    <h1 style="color:var(--clr-primary); margin-bottom:2rem;">🖼 Multimídia da Natureza</h1>
+
+    <section aria-labelledby="video-title" style="margin-bottom:3rem;">
+      <h2 id="video-title">🎬 Observação em Campo</h2>
+      <p style="margin:.5rem 0 1rem;">Registros em alta definição de ecossistemas preservados e comportamento animal:</p>
+      <figure>
+        <video controls width="100%" preload="metadata"
+               style="border-radius:12px; box-shadow:var(--shadow-md); background:#000;"
+               aria-label="Vídeo de observação da vida selvagem">
+          <source src="assets/video/natureza-demo.mp4" type="video/mp4">
+          <source src="assets/video/natureza-demo.webm" type="video/webm">
+          <track kind="subtitles" src="assets/video/legendas-bio.vtt"
+                 srclang="pt" label="Descrição das Espécies">
+          <p>Seu browser não suporta &lt;video&gt;.
+             <a href="assets/video/natureza-demo.mp4">Baixar registro.</a>
+          </p>
+        </video>
+        <figcaption style="font-size:.85rem; color:#666; margin-top:.5rem; text-align:center;">
+          Registro 01 — Monitoramento de fauna na Mata Atlântica
+        </figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="audio-title" style="margin-bottom:3rem;">
+      <h2 id="audio-title">🔊 Paisagens Sonoras (Soundscapes)</h2>
+      <p style="margin:.5rem 0 .5rem;">Ouça o som ambiente captado em nossas reservas:</p>
+      <figure>
+        <audio controls preload="none"
+               style="width:100%; margin-top:.8rem;"
+               aria-label="Áudio da floresta">
+          <source src="assets/audio/floresta-amazonica.mp3" type="audio/mpeg">
+          <source src="assets/audio/floresta-amazonica.ogg" type="audio/ogg">
+          Seu browser não suporta &lt;audio&gt;.
+        </audio>
+        <figcaption style="font-size:.85rem; color:#666; margin-top:.5rem;">
+          Captado durante o amanhecer no Alto Xingu
+        </figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="picture-title" style="margin-bottom:3rem;">
+      <h2 id="picture-title">🖼 Registros de Expedição</h2>
+      <p style="margin:.5rem 0 1rem;">Imagens otimizadas das nossas últimas frentes de reflorestamento:</p>
+      <picture style="display:block;">
+        <source srcset="assets/img/reflorestar-large.webp" type="image/webp"
+                media="(min-width:800px)">
+        <source srcset="assets/img/reflorestar-small.webp" type="image/webp"
+                media="(max-width:799px)">
+        <img src="assets/img/natureza-fallback.jpg"
+             alt="Voluntários plantando mudas nativas"
+             loading="lazy" decoding="async"
+             style="border-radius:12px; width:100%; background: linear-gradient(135deg,#2D5A27,#1a3b17); min-height:250px; object-fit: cover;">
+      </picture>
+    </section>
+
+    <section id="canvas" aria-labelledby="canvas-title" style="margin-bottom:3rem;">
+      <h2 id="canvas-title">🎨 Mapa de Calor Biológico</h2>
+      <p style="margin:.5rem 0 1rem;">Simulador interativo de dispersão de sementes e áreas de calor:</p>
+      <div>
+        <div style="display:flex; gap:.8rem; flex-wrap:wrap; margin-bottom:1rem;">
+          <button class="btn btn-primary" onclick="simularDispersao()">Simular Flora</button>
+          <button class="btn btn-outline" onclick="gerarMapaCalor()">Mapa de Calor</button>
+          <button class="btn btn-outline" onclick="limparCanvas()">Limpar Mapa</button>
+          <input type="color" id="canvasCor" value="#2D5A27"
+                 title="Cor do marcador" style="height:40px; cursor:pointer;">
+        </div>
+        <canvas id="meuCanvas" width="800" height="400"
+                style="width:100%; border:2px solid var(--clr-primary);
+                       border-radius:12px; background:#f0f7f0; cursor:crosshair;"
+                aria-label="Canvas de monitoramento ambiental">
+          Seu browser não suporta &lt;canvas&gt;.
+        </canvas>
+      </div>
+    </section>
+
+    <section aria-labelledby="svg-title" style="margin-bottom:3rem;">
+      <h2 id="svg-title">📈 Estatísticas de Preservação</h2>
+      <p style="margin:.5rem 0 1rem;">Aumento da cobertura vegetal por bioma (dados em %):</p>
+      <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"
+           style="max-width:500px; margin-top:1rem;"
+           role="img" aria-label="Gráfico de barras da recuperação ambiental">
+        <title>Recuperação de Biomas</title>
+        <line x1="40" y1="10" x2="40" y2="180" stroke="#ccc" stroke-width="1"/>
+        <line x1="40" y1="180" x2="390" y2="180" stroke="#ccc" stroke-width="1"/>
+        <rect x="60" y="80" width="45" height="100" fill="#2D5A27" rx="4">
+          <title>Amazônia: +45%</title>
+        </rect>
+        <rect x="125" y="50" width="45" height="130" fill="#4CAF50" rx="4">
+          <title>Cerrado: +65%</title>
+        </rect>
+        <rect x="190" y="110" width="45" height="70" fill="#8BC34A" rx="4">
+          <title>Mata Atlântica: +30%</title>
+        </rect>
+        <rect x="255" y="90" width="45" height="90" fill="#CDDC39" rx="4">
+          <title>Pantanal: +40%</title>
+        </rect>
+        <rect x="320" y="130" width="45" height="50" fill="#FFC107" rx="4">
+          <title>Pampas: +20%</title>
+        </rect>
+        <text x="82" y="198" text-anchor="middle" font-size="10" fill="#555">AMZ</text>
+        <text x="147" y="198" text-anchor="middle" font-size="10" fill="#555">CER</text>
+        <text x="212" y="198" text-anchor="middle" font-size="10" fill="#555">MAT</text>
+        <text x="277" y="198" text-anchor="middle" font-size="10" fill="#555">PAN</text>
+        <text x="342" y="198" text-anchor="middle" font-size="10" fill="#555">PAM</text>
+        <text x="200" y="215" text-anchor="middle" font-size="12" fill="#2D5A27" font-weight="bold">Progresso de Reflorestamento</text>
+      </svg>
+    </section>
+
+    <section id="apis" aria-labelledby="apis-title" style="margin-bottom:3rem;">
+      <h2 id="apis-title">🌐 Ferramentas do Explorador</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+                  gap:1.5rem; margin-top:1.5rem;">
+
+        <div class="card" style="border-top: 4px solid var(--clr-primary);">
+          <h3>📍 Coordenadas de Campo</h3>
+          <p id="geo-resultado" style="color:#666; margin:1rem 0;">
+            Obtenha as coordenadas exatas da sua localização atual.
+          </p>
+          <button class="btn btn-primary" onclick="obterLocalizacao()">
+            Marcar Ponto GPS
+          </button>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--clr-secondary);">
+          <h3>📓 Diário de Observação</h3>
+          <input type="text" id="storageInput"
+                 placeholder="Espécie avistada..."
+                 style="width:100%; padding:.7rem; border:2px solid #ddd;
+                        border-radius:8px; margin:.8rem 0;">
+          <div style="display:flex; gap:.6rem;">
+            <button class="btn btn-primary" style="flex:1; font-size:.85rem;"
+                    onclick="salvarStorage()">Salvar Nota</button>
+            <button class="btn btn-outline" style="flex:1; font-size:.85rem;"
+                    onclick="carregarStorage()">Ver Última</button>
+          </div>
+          <p id="storage-resultado" style="margin-top:.8rem; color:#666; font-size:.9rem;"></p>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--clr-accent);">
+          <h3>🌳 Organizador de Mudas</h3>
+          <div id="drag-source" draggable="true"
+               style="background:linear-gradient(135deg,#2D5A27,#4CAF50);
+                      color:white; padding:1rem; border-radius:8px;
+                      cursor:grab; text-align:center; margin-bottom:.8rem;
+                      user-select:none;">
+            🌿 Muda de Ipê
+          </div>
+          <div id="drop-target"
+               style="border:3px dashed #2D5A27; border-radius:8px;
+                      padding:1.5rem; text-align:center; color:#666;
+                      min-height:80px; display:flex; align-items:center;
+                      justify-content:center; transition:background .3s;">
+            Arraste para o Canteiro ↓
+          </div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid #888;">
+          <h3>📋 Dados da Reserva</h3>
+          <code style="display:block; background:#f0f7f0; padding:.8rem;
+                       border-radius:8px; margin:.8rem 0; font-size:.85rem;
+                       word-break:break-all;" id="clipboardText">
+            REF-2026-AMZ-COORD-X44-Y12
+          </code>
+          <button class="btn btn-primary" onclick="copiarTexto()">
+            📋 Copiar ID da Área
+          </button>
+          <p id="clipboard-msg" style="margin-top:.6rem; font-size:.85rem;
+                                       color:var(--clr-success);"></p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="background:var(--clr-dark); color:rgba(255,255,255,.7);
+                 text-align:center; padding:2rem; margin-top:2rem;">
+    <p>&copy; <time datetime="2026">2026</time> EcoPreserve — Atividade de Monitoramento</p>
+  </footer>
+
+  <script src="js/scripts.js"></script>
+</body>
+</html>

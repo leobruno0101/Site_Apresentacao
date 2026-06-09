@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <title>EcoPreserve — Tornar-se Voluntário</title>
+  <style>
+    .form-page { max-width: 800px; margin: 2rem auto; padding: 0 1.5rem; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width:600px){ .form-grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav-container" aria-label="Navegação principal">
+      <a href="index.html" class="nav-logo">&lt;EcoPreserve/&gt;</a>
+      <button id="menu-btn" class="btn-menu" aria-expanded="false"
+              aria-controls="nav-links" aria-label="Abrir menu">☰</button>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="formulario.html" aria-current="page">Voluntariado</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+        <li><a href="showcase.html">Painel</a></li>
+        <li><a href="../">Voltar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="form-page">
+      <h1 style="color:var(--clr-primary); margin-bottom:.5rem;">
+        🌱 Junte-se à Causa
+      </h1>
+      <p style="color:#666; margin-bottom:2rem;">
+        Preencha o formulário abaixo para atuar em nossas frentes de preservação ambiental.
+      </p>
+
+      <div class="success-msg" id="successMsg">
+        ✅ Inscrição enviada! Em breve entraremos em contato.
+      </div>
+
+      <form id="mainForm" novalidate autocomplete="on">
+
+        <fieldset style="border:2px solid var(--clr-primary);
+                         border-radius:12px; padding:1.5rem; margin-bottom:1.5rem;">
+          <legend style="color:var(--clr-primary); font-weight:700; padding:0 .5rem;">
+            👤 Identificação do Voluntário
+          </legend>
+          <div class="form-grid-2">
+
+            <div class="form-group">
+              <label for="nome">Nome completo *</label>
+              <input type="text" id="nome" name="nome"
+                     placeholder="Ex: Marina Silva"
+                     required minlength="3" maxlength="80"
+                     autocomplete="name">
+              <span class="error-msg" id="erro-nome"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-mail de contato *</label>
+              <input type="email" id="email" name="email"
+                     placeholder="seu-email@natureza.org"
+                     required autocomplete="email">
+              <span class="error-msg" id="erro-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="tel">WhatsApp/Telefone *</label>
+              <input type="tel" id="tel" name="tel"
+                     placeholder="(11) 99999-9999"
+                     pattern="\(\d{2}\)\s\d{4,5}-\d{4}"
+                     required autocomplete="tel">
+              <span class="error-msg" id="erro-tel"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="nascimento">Data de nascimento *</label>
+              <input type="date" id="nascimento" name="nascimento"
+                     min="1920-01-01" required autocomplete="bday">
+              <span class="error-msg" id="erro-nascimento"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="exp">Anos de experiência em campo</label>
+              <input type="number" id="exp" name="exp"
+                     min="0" max="60" step="1" placeholder="0">
+              <span class="error-msg" id="erro-exp"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="portfolio">Link para Portfólio/LinkedIn</label>
+              <input type="url" id="portfolio" name="portfolio"
+                     placeholder="https://seusite.com.br"
+                     autocomplete="url">
+              <span class="error-msg" id="erro-portfolio"></span>
+            </div>
+
+          </div>
+        </fieldset>
+
+        <fieldset style="border:2px solid var(--clr-secondary);
+                         border-radius:12px; padding:1.5rem; margin-bottom:1.5rem;">
+          <legend style="color:var(--clr-secondary); font-weight:700; padding:0 .5rem;">
+            🗺️ Logística e Disponibilidade
+          </legend>
+          <div class="form-grid-2">
+
+            <div class="form-group">
+              <label for="senha">Senha da conta *</label>
+              <input type="password" id="senha" name="senha"
+                     required minlength="8"
+                     placeholder="Proteja seus dados"
+                     autocomplete="new-password">
+              <span class="error-msg" id="erro-senha"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="bioma">Bioma de atuação</label>
+              <input type="search" id="bioma" name="bioma"
+                     list="biomas-lista" placeholder="Qual bioma prefere?"
+                     autocomplete="off">
+              <datalist id="biomas-lista">
+                <option value="Amazônia">
+                <option value="Cerrado">
+                <option value="Mata Atlântica">
+                <option value="Pantanal">
+                <option value="Pampa">
+                <option value="Caatinga">
+                <option value="Zonas Costeiras">
+              </datalist>
+            </div>
+
+            <div class="form-group">
+              <label for="corUniforme">Cor do uniforme de campo</label>
+              <input type="color" id="corUniforme" name="corUniforme"
+                     value="#2D5A27" style="height:44px; cursor:pointer;">
+            </div>
+
+            <div class="form-group">
+              <label for="doc">Certificado/Documento (PDF/JPG)</label>
+              <input type="file" id="doc" name="doc"
+                     accept="image/png,image/jpeg,application/pdf"
+                     style="padding:.5rem;">
+              <span class="error-msg" id="erro-doc"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="mesDisponivel">Mês disponível para expedição</label>
+              <input type="month" id="mesDisponivel" name="mesDisponivel">
+            </div>
+
+            <div class="form-group">
+              <label for="horario">Horário para contato</label>
+              <input type="time" id="horario" name="horario">
+            </div>
+
+            <div class="form-group" style="grid-column:1/-1;">
+              <label for="dispo">
+                Nível de disponibilidade para viagens:
+                <output for="dispo" id="outputDispo">5</output>/10
+              </label>
+              <input type="range" id="dispo" name="dispo"
+                     min="1" max="10" value="5" step="1"
+                     style="width:100%;"
+                     oninput="outputDispo.value=this.value">
+            </div>
+
+          </div>
+        </fieldset>
+
+        <fieldset style="border:2px solid var(--clr-accent);
+                         border-radius:12px; padding:1.5rem; margin-bottom:1.5rem;">
+          <legend style="color:var(--clr-accent); font-weight:700; padding:0 .5rem;">
+            📋 Perfil de Atuação
+          </legend>
+
+          <div class="form-group">
+            <label for="area">Área de especialidade</label>
+            <select id="area" name="area">
+              <option value="">— Selecione uma área —</option>
+              <optgroup label="Campo">
+                <option value="reflorestamento">Reflorestamento Nativo</option>
+                <option value="fauna">Monitoramento de Fauna</option>
+                <option value="resgate">Resgate de Animais</option>
+              </optgroup>
+              <optgroup label="Educação e Gestão">
+                <option value="palestras">Educação Ambiental</option>
+                <option value="juridico">Direito Ambiental</option>
+                <option value="comunicacao">Comunicação e Mídia</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="motivo">Por que você quer ser um EcoPreserver? *</label>
+            <textarea id="motivo" name="motivo" rows="4"
+                      placeholder="Conte sua história com a preservação..."
+                      required minlength="20" maxlength="500"
+                      style="resize:vertical;"></textarea>
+            <span class="error-msg" id="erro-motivo"></span>
+          </div>
+
+          <div class="form-group">
+            <label>Nível de conhecimento em ecologia *</label>
+            <div style="display:flex; gap:1.5rem; flex-wrap:wrap; margin-top:.3rem;">
+              <label style="display:flex; align-items:center; gap:.4rem; cursor:pointer;">
+                <input type="radio" name="nivel" value="entusiasta" required> Entusiasta
+              </label>
+              <label style="display:flex; align-items:center; gap:.4rem; cursor:pointer;">
+                <input type="radio" name="nivel" value="estudante"> Estudante/Técnico
+              </label>
+              <label style="display:flex; align-items:center; gap:.4rem; cursor:pointer;">
+                <input type="radio" name="nivel" value="especialista"> Especialista/Doutor
+              </label>
+            </div>
+            <span class="error-msg" id="erro-nivel"></span>
+          </div>
+
+          <div class="form-group">
+            <label>Equipamentos que possui</label>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:.3rem;">
+              <label style="display:flex; align-items:center; gap:.4rem; cursor:pointer;">
+                <input type="checkbox" name="equip" value="gps"> GPS Global
+              </label>
+              <label style="display:flex; align-items:center; gap:.4rem; cursor:pointer;">
+                <input type="checkbox" name="equip" value="camera"> Câmera Profissional
+              </label>
+              <label style="display:flex; align-items:center; gap:.4rem; cursor:pointer;">
+                <input type="checkbox" name="equip" value="drone"> Drone
+              </label>
+              <label style="display:flex; align-items:center; gap:.4rem; cursor:pointer;">
+                <input type="checkbox" name="equip" value="primeiros-socorros"> Kit P. Socorros
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label style="display:flex; align-items:flex-start; gap:.6rem; cursor:pointer;">
+              <input type="checkbox" id="aceite" name="aceite"
+                     required style="margin-top:3px;">
+              <span>Li e concordo com o <a href="#" style="color:var(--clr-primary);">Código de Ética Ambiental</a> *
+              </span>
+            </label>
+            <span class="error-msg" id="erro-aceite"></span>
+          </div>
+
+        </fieldset>
+
+        <div style="display:flex; gap:1rem; justify-content:flex-end; flex-wrap:wrap;">
+          <button type="reset" class="btn btn-outline">🗑 Limpar Dados</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            🌿 Enviar Inscrição
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <footer style="background:var(--clr-dark); color:rgba(255,255,255,.7);
+                 text-align:center; padding:2rem; margin-top:2rem;">
+    <p>&copy; <time datetime="2026">2026</time> EcoPreserve — Conexão com a Natureza</p>
+  </footer>
+
+  <script src="js/scripts.js"></script>
+</body>
+</html>

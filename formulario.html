@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Formulário completo com validação programática em JavaScript - ULBRA"
+    />
+    <title>TechPortal | Cadastro Avançado</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      form {
+        background: var(--clr-white);
+        padding: 2rem;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-sm);
+      }
+      fieldset {
+        border: 2px solid var(--clr-light);
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        border-radius: var(--radius-sm);
+      }
+      legend {
+        font-weight: bold;
+        padding: 0 0.5rem;
+        color: var(--clr-primary);
+      }
+      .form-group {
+        margin-bottom: 1.2rem;
+        position: relative;
+      }
+      label {
+        display: block;
+        margin-bottom: 0.3rem;
+        font-weight: 600;
+      }
+      .error-msg {
+        display: block;
+        margin-top: 0.25rem;
+        font-weight: bold;
+      }
+      #success-box {
+        display: none;
+        background-color: var(--clr-success);
+        color: var(--clr-white);
+        padding: 1rem;
+        border-radius: var(--radius-sm);
+        margin-bottom: 1.5rem;
+        text-align: center;
+        font-weight: bold;
+      }
+      .checkbox-group,
+      .radio-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .inline-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: normal;
+        cursor: pointer;
+      }
+      .inline-label input {
+        width: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>TechPortal</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="formulario.html">Cadastro</a></li>
+          <li><a href="galeria.html">Galeria</a></li>
+          <li><a href="showcase.html">Showcase</a></li>
+          <li><a href="/Pre-trabalho/">Pré-Trabalho</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Inscrição na Plataforma</h2>
+      <p style="margin-bottom: 2rem">
+        Preencha todos os campos do formulário técnico abaixo.
+      </p>
+
+      <div id="success-box">Formulário enviado com sucesso!</div>
+
+      <form id="main-form" novalidate>
+        <fieldset>
+          <legend>Dados Pessoais</legend>
+
+          <div class="form-group">
+            <label for="txt-nome">Nome Completo:</label>
+            <input
+              type="text"
+              id="txt-nome"
+              required
+              minlength="3"
+              maxlength="80"
+              autocomplete="name"
+              placeholder="Digite seu nome"
+            />
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="txt-email">E-mail:</label>
+            <input
+              type="email"
+              id="txt-email"
+              required
+              autocomplete="email"
+              placeholder="nome@exemplo.com"
+            />
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="txt-tel">Telefone:</label>
+            <input
+              type="tel"
+              id="txt-tel"
+              required
+              placeholder="(DD) 9XXXX-XXXX"
+            />
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="txt-date">Data de Nascimento:</label>
+            <input
+              type="date"
+              id="txt-date"
+              required
+              min="1920-01-01"
+              autocomplete="bday"
+            />
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="txt-number">Idade Declarada (Anos):</label>
+            <input
+              type="number"
+              id="txt-number"
+              min="16"
+              max="120"
+              step="1"
+              placeholder="Ex: 25"
+            />
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="txt-url">Website/Portfólio (URL):</label>
+            <input
+              type="url"
+              id="txt-url"
+              autocomplete="url"
+              placeholder="https://meusite.com"
+            />
+            <span class="error-msg"></span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Acesso e Busca</legend>
+
+          <div class="form-group">
+            <label for="txt-pass">Senha:</label>
+            <input
+              type="password"
+              id="txt-pass"
+              required
+              minlength="8"
+              autocomplete="new-password"
+              placeholder="Mínimo 8 caracteres"
+            />
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="txt-pass-conf">Confirmar Senha:</label>
+            <input
+              type="password"
+              id="txt-pass-conf"
+              required
+              minlength="8"
+              autocomplete="new-password"
+              placeholder="Repita a senha"
+            />
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="txt-search">Buscar Interesses (Datalist):</label>
+            <input
+              type="search"
+              id="txt-search"
+              list="interesses-list"
+              placeholder="Busque uma tecnologia..."
+            />
+            <datalist id="interesses-list">
+              <option value="Desenvolvimento Web"></option>
+              <option value="Inteligência Artificial"></option>
+              <option value="Banco de Dados"></option>
+              <option value="Segurança da Informação"></option>
+              <option value="Arquitetura de Software"></option>
+              <option value="Cloud Computing"></option>
+            </datalist>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Preferências de Customização</legend>
+
+          <div class="form-group">
+            <label for="txt-color">Cor de Identidade Visual:</label>
+            <input type="color" id="txt-color" value="#1b4d3e" />
+          </div>
+
+          <div class="form-group">
+            <label for="txt-file">Upload de Foto de Perfil:</label>
+            <input
+              type="file"
+              id="txt-file"
+              accept="image/png, image/jpeg, image/webp"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="txt-month">Mês Ideal para Início:</label>
+            <input type="month" id="txt-month" />
+          </div>
+
+          <div class="form-group">
+            <label for="txt-week"
+              >Semana de Preferência para Treinamento:</label
+            >
+            <input type="week" id="txt-week" />
+          </div>
+
+          <div class="form-group">
+            <label for="txt-datetime">Data e Hora da Entrevista:</label>
+            <input type="datetime-local" id="txt-datetime" />
+          </div>
+
+          <div class="form-group">
+            <label for="txt-time">Horário de Atendimento Preferencial:</label>
+            <input type="time" id="txt-time" />
+          </div>
+
+          <div class="form-group">
+            <label for="txt-range"
+              >Nível de Satisfação Atual:
+              <output id="range-val">50</output>%</label
+            >
+            <input
+              type="range"
+              id="txt-range"
+              min="0"
+              max="100"
+              step="1"
+              value="50"
+              oninput="document.getElementById('range-val').value = this.value"
+            />
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Informações Adicionais</legend>
+
+          <div class="form-group">
+            <label for="txt-select">Área Principal de Atuação:</label>
+            <select id="txt-select" required>
+              <option value="">-- Selecione uma Área --</option>
+              <optgroup label="Front-End">
+                <option value="ui-design">UI/UX Design</option>
+                <option value="js-dev">JavaScript Specialist</option>
+                <option value="css-expert">CSS Architect</option>
+              </optgroup>
+              <optgroup label="Back-End & Infra">
+                <option value="node-dev">Node.js Developer</option>
+                <option value="db-admin">Database Administrator</option>
+                <option value="devops">DevOps Engineer</option>
+              </optgroup>
+            </select>
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label>Nível de Experiência Atual (Radio):</label>
+            <div class="radio-group">
+              <label class="inline-label"
+                ><input type="radio" name="experience" value="junior" />
+                Júnior</label
+              >
+              <label class="inline-label"
+                ><input type="radio" name="experience" value="pleno" />
+                Pleno</label
+              >
+              <label class="inline-label"
+                ><input type="radio" name="experience" value="senior" />
+                Sênior</label
+              >
+            </div>
+            <span id="error-radio" class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label>Tecnologias Dominadas (Checkbox):</label>
+            <div class="checkbox-group">
+              <label class="inline-label"
+                ><input type="checkbox" name="tech" value="html" /> HTML5
+                Nativo</label
+              >
+              <label class="inline-label"
+                ><input type="checkbox" name="tech" value="css" /> CSS3
+                Avançado</label
+              >
+              <label class="inline-label"
+                ><input type="checkbox" name="tech" value="js" /> JS ES6+</label
+              >
+              <label class="inline-label"
+                ><input type="checkbox" name="tech" value="git" /> Git &
+                GitHub</label
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="txt-bio"
+              >Biografia Profissional (Mínimo 20 caracteres):</label
+            >
+            <textarea
+              id="txt-bio"
+              rows="4"
+              minlength="20"
+              maxlength="500"
+              style="resize: vertical"
+              placeholder="Conte um pouco sobre sua trajetória profissional..."
+            ></textarea>
+            <span class="error-msg"></span>
+          </div>
+
+          <input
+            type="hidden"
+            id="txt-hidden"
+            name="form_origin"
+            value="portal_frontend_2026"
+          />
+
+          <div class="form-group">
+            <div class="checkbox-group">
+              <label class="inline-label">
+                <input type="checkbox" id="chk-terms" required /> Aceito
+                integralmente os termos de uso e condições da plataforma.
+              </label>
+            </div>
+            <span class="error-msg"></span>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%">
+          Finalizar e Enviar Cadastro
+        </button>
+      </form>
+    </main>
+
+    <footer>
+      <p>
+        &copy; <time datetime="2026">2026</time> - Trabalho Prático Front-End -
+        ULBRA.
+      </p>
+    </footer>
+
+    <script src="js/scripts.js"></script>
+  </body>
+</html>
